@@ -10,7 +10,10 @@ from app.models import model_loader
 from app.routers import index as indexRoute
 
 if not conf.secret_key:
-    raise RuntimeError("SECRET_KEY is not set. Add it to backend/.env.")
+    raise RuntimeError(
+        "SECRET_KEY is not set. Add it to backend/.env locally, "
+        "or as an Environment Variable in the Render dashboard."
+    )
 
 
 @asynccontextmanager
