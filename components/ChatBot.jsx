@@ -1,7 +1,12 @@
 import Chip from "@/components/Chip";
-import { getBotReply, SUGGESTIONS, WELCOME } from "@/utils/chatbot";
+import {
+  getBotReply,
+  isChatHidden,
+  SUGGESTIONS,
+  WELCOME,
+} from "@/utils/chatbot";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import {
   FlatList,
@@ -19,6 +24,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const ChatBot = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const [open, setOpen] = useState(false);
@@ -71,6 +77,10 @@ const ChatBot = () => {
       </View>
     );
   };
+
+  if (isChatHidden(pathname)) {
+    return null;
+  }
 
   return (
     <KeyboardAvoidingView

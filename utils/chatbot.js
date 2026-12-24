@@ -281,6 +281,14 @@ const TOPICS = [
 // Specific roast topics go first so \"medium dark roast\" beats \"medium\".
 const ALL_TOPICS = [...TOPICS.slice(0, 2), ...roastTopics, ...TOPICS.slice(2)];
 
+// Screens where the floating chat button is hidden (first screen and login).
+export const CHAT_HIDDEN_PATHS = ["/", "/login"];
+
+export const isChatHidden = (pathname) => {
+  const path = String(pathname ?? "/").replace(/\/+$/, "") || "/";
+  return CHAT_HIDDEN_PATHS.includes(path);
+};
+
 export const SUGGESTIONS = [
   "How do I find shops?",
   "How does ranking work?",

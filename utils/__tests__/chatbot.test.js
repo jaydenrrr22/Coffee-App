@@ -1,4 +1,26 @@
-import { FALLBACK, getBotReply, normalize, SUGGESTIONS } from "../chatbot";
+import {
+  FALLBACK,
+  getBotReply,
+  isChatHidden,
+  normalize,
+  SUGGESTIONS,
+} from "../chatbot";
+
+describe("isChatHidden", () => {
+  it("hides the chat on the first screen and login", () => {
+    expect(isChatHidden("/")).toBe(true);
+    expect(isChatHidden("/login")).toBe(true);
+    expect(isChatHidden("/login/")).toBe(true);
+    expect(isChatHidden("")).toBe(true);
+    expect(isChatHidden(undefined)).toBe(true);
+  });
+
+  it("shows the chat everywhere else", () => {
+    expect(isChatHidden("/home")).toBe(false);
+    expect(isChatHidden("/categories")).toBe(false);
+    expect(isChatHidden("/shop/abc")).toBe(false);
+  });
+});
 
 describe("normalize", () => {
   it("lowercases, strips punctuation, and singularizes simple plurals", () => {
